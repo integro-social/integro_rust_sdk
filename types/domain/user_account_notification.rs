@@ -5,7 +5,7 @@ use crate::types::primitives::uid::Uid;
 
 /// One operator's notification choices on one social account, personal to
 /// them: muting a line for oneself never silences a colleague. An account
-/// without an entry rings both.
+/// without an entry has every choice on.
 #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 #[cfg_attr(feature = "tapir", derive(tapir::Reflect), tapir(namespace = "integro_sdk.domain"))]
 pub struct UserAccountNotification {
@@ -14,5 +14,8 @@ pub struct UserAccountNotification {
   pub message_sound: bool,
   /// Incoming calls on the account raise the call alert: popup and ringtone.
   pub call_alert: bool,
+  /// The account's notices (connected, removed, down, banned, recovered, …)
+  /// reach the operator by push and by their whatsapp notifier.
+  pub status_alert: bool,
   pub updated_at: Timestamp,
 }

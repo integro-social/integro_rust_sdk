@@ -20,4 +20,8 @@ pub enum MessageSentBy {
   Ghl,
   /// Dispatched by a campaign's scheduler; `sent_by_uid` is the campaign.
   Campaign,
+  /// An account notice the hub sent through a user's whatsapp notifier;
+  /// `sent_by_uid` is that user. Reaches the number whatever the account's
+  /// cold-contact policy.
+  Notification,
 }

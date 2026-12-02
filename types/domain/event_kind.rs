@@ -32,4 +32,5 @@ pub enum EventKind {
   CallEnded,
   AccountUpdated,
   AccountRemoved,
+  AccountNotice,
 }

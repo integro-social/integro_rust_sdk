@@ -7,4 +7,7 @@ use crate::types::domain::message_chime::MessageChime;
 #[cfg_attr(feature = "tapir", derive(tapir::Reflect), tapir(namespace = "integro_sdk.user"))]
 pub struct UserNotificationResponse {
   pub message_chime: MessageChime,
+  /// The newest account notice the caller has seen; 0 when none. Counting
+  /// `accountNotice.count` after it gives the unseen ones.
+  pub account_notice_seen_id: u64,
 }

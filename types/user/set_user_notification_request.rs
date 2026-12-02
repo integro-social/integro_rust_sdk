@@ -5,5 +5,8 @@ use crate::types::domain::message_chime::MessageChime;
 #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 #[cfg_attr(feature = "tapir", derive(tapir::Reflect), tapir(namespace = "integro_sdk.user"))]
 pub struct SetUserNotificationRequest {
-  pub message_chime: MessageChime,
+  pub message_chime: Option<MessageChime>,
+  /// The newest account notice the caller has now seen. Never moves back: an
+  /// id below the stored one keeps the stored one.
+  pub account_notice_seen_id: Option<u64>,
 }

@@ -13,4 +13,6 @@ pub struct SetUserAccountNotificationRequest {
   pub message_sound: Option<bool>,
   /// Incoming calls on these accounts raise the call alert: popup and ringtone.
   pub call_alert: Option<bool>,
+  /// These accounts' notices reach the caller by push and by their whatsapp notifier.
+  pub status_alert: Option<bool>,
 }

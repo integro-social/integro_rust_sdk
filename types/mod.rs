@@ -18,6 +18,7 @@ pub mod mailing;
 pub mod media;
 pub mod message;
 pub mod meta;
+pub mod notification;
 pub mod oauth_server;
 pub mod post;
 pub mod primitives;

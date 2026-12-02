@@ -5,7 +5,7 @@ use crate::types::primitives::page::Page;
 use crate::types::user::set_user_account_notification_request::SetUserAccountNotificationRequest;
 use crate::types::domain::user_account_notification::UserAccountNotification;
 
-/// List the caller's own notification choices per social account one page at a time, or exactly those on the accounts named by `social_account_uids`. An account without an entry rings both the message sound and the call alert.
+/// List the caller's own notification choices per social account one page at a time, or exactly those on the accounts named by `social_account_uids`. An account without an entry has every choice on: message sound, call alert and status alert.
 ///
 /// Authenticated user acting on their own account.
 pub async fn list(__client: &crate::runtime::Client, __query: &ListUserAccountNotificationsQuery) -> crate::runtime::ApiResult<Page<UserAccountNotification>> {

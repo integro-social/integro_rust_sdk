@@ -3,14 +3,14 @@
 use crate::types::user::set_user_notification_request::SetUserNotificationRequest;
 use crate::types::user::user_notification_response::UserNotificationResponse;
 
-/// Get the caller's own notification choices that are not tied to one account: the sound a new message plays. Defaults stand until the caller changes them.
+/// Get the caller's own notification choices that are not tied to one account: the sound a new message plays and the newest account notice they have seen. Defaults stand until the caller changes them.
 ///
 /// Authenticated user acting on their own account.
 pub async fn get(__client: &crate::runtime::Client) -> crate::runtime::ApiResult<UserNotificationResponse> {
   let mut __path = String::from("/user/me/notification");
   __client.request(crate::runtime::Method::GET, &__path, None::<&()>, None::<&()>).await
 }
-/// Change the caller's own notification choices that are not tied to one account.
+/// Change the caller's own notification choices that are not tied to one account; a `null` choice stays as it is.
 ///
 /// Authenticated user acting on their own account.
 pub async fn set(__client: &crate::runtime::Client, __body: &SetUserNotificationRequest) -> crate::runtime::ApiResult<()> {
